@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en">
+<!-- data-linkedin: "off" hides the contact LinkedIn row. Set it to "on" after the owner confirms https://www.linkedin.com/in/russangold. -->
+<html lang="en" data-linkedin="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -339,6 +340,10 @@
     text-transform: none;
     color: var(--ink);
   }
+  .bio { max-width: var(--measure); margin: 0 0 22px; }
+  .bio p { margin: 0 0 16px; }
+  .bio p:last-child { margin-bottom: 0; }
+  #about > .case { margin-top: 28px; margin-bottom: 0; }
   .about-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr); gap: 40px; align-items: start; }
   .about-grid p { max-width: var(--measure); margin: 0 0 16px; }
   .principles { display: grid; gap: 0; }
@@ -364,6 +369,11 @@
   .contact-lead { color: var(--muted); max-width: 42ch; margin: 0; }
   .contact-list { display: grid; gap: 14px; margin: 0; }
   .contact-list div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 12px; align-items: baseline; }
+  /* Hidden until data-linkedin="on" on the html element.
+     Specificity must beat .contact-list div, or the row stays visible. */
+  .contact-list > .linkedin-slot { display: none; }
+  html[data-linkedin="on"] .contact-list > .linkedin-slot { display: grid; align-items: center; }
+  .linkedin-slot a { min-height: 44px; display: inline-flex; align-items: center; }
   .contact-list .lbl {
     font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
   }
@@ -554,6 +564,7 @@
         <dd>A modern operator interface on legacy process equipment, with remote diagnostics built in so problems get solved without waiting for a site visit.</dd>
       </dl>
     </article>
+    <!-- Work photo grid: leave empty. Add real project photographs here only. Do not render a frame or an image until one is supplied. -->
 </section>
 
 <section id="industries">
@@ -575,6 +586,12 @@
       <div class="rule" aria-hidden="true"></div>
     </div>
     <p class="ethos display">Hard problems, cool people. <span class="quiet">That&rsquo;s the filter every project passes through.</span></p>
+    <div class="bio">
+      <p>Russ Angold co-founded Ekso Bionics in 2005. The company began as Berkeley ExoWorks. It then became Berkeley Bionics.</p>
+      <p>He served as VP of Engineering and CTO. He then served as President of EksoWorks, Ekso&rsquo;s industrial division, until January 2018.</p>
+      <p>At Ekso, he worked with the major aerial lift manufacturers, including JLG and Skyjack. Those manufacturers approved the EksoZeroG tool arm for mounting on their lifts.</p>
+      <p>He now runs Angold Engineering. The firm does industrial automation and machine design.</p>
+    </div>
     <div class="about-grid">
       <div>
         <p>Angold Engineering is led by Russ Angold, a licensed Professional Mechanical Engineer building at the intersection of agriculture, AI, and hardware. His AI defect-detection system has run in commercial production at a California food processor since 2020, with parallel R&amp;D in specialty-crop harvesting automation and a universal AI-trainable sorting platform.</p>
@@ -595,6 +612,19 @@
         </div>
       </div>
     </div>
+    <article class="case" aria-labelledby="bio-name">
+      <div class="case-head">
+        <h3 id="bio-name">Russ Angold</h3>
+      </div>
+      <dl>
+        <dt class="mono">Education</dt>
+        <dd>BS in BioResource and Agricultural Engineering from Cal Poly San Luis Obispo.</dd>
+        <dt class="mono">License</dt>
+        <dd>Licensed Professional Mechanical Engineer (PE) in California.</dd>
+        <dt class="mono">Patents</dt>
+        <dd>About 30 patents. 29 are granted US patents. <a href="https://patents.google.com/?inventor=Russdon+Angold" rel="noopener noreferrer">Search Google Patents for Russdon Angold</a>.</dd>
+      </dl>
+    </article>
 </section>
 
 <section id="contact">
@@ -611,6 +641,7 @@
         <div class="contact-list">
           <div><span class="lbl mono">Email</span> <a id="c-em" href="#contact" rel="nofollow">&hellip;</a></div>
           <div><span class="lbl mono">Phone</span> <a id="c-ph" href="#contact" rel="nofollow">&hellip;</a></div>
+          <div class="linkedin-slot"><span class="lbl mono">LinkedIn</span> <a href="https://www.linkedin.com/in/russangold" rel="noopener noreferrer">linkedin.com/in/russangold</a></div>
           <div><span class="lbl mono">Based</span> <span>California &mdash; on-site where the work is</span></div>
           <noscript><div>Email: russ &mdash; at this site&rsquo;s domain. Phone: four one five, four six five, seven eight seven seven.</div></noscript>
         </div>
