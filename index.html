@@ -193,13 +193,47 @@
   .principles h4 { margin: 0 0 4px; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
   .principles p { margin: 0; font-size: 0.9rem; color: var(--muted); }
   .placeholder { background: color-mix(in srgb, var(--accent) 14%, transparent); border-bottom: 1px dashed var(--accent); padding: 0 3px; }
+  .about-record { grid-column: 1 / -1; margin: 0; }
   @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+
+  /* newsletter */
+  .newsletter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .newsletter-grid > * { min-width: 0; }
+  .newsletter-title {
+    margin: 0 0 14px;
+    font-size: clamp(1.35rem, 3.2vw, 1.9rem);
+    line-height: 1.15;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-wrap: balance;
+    max-width: 18ch;
+  }
+  .newsletter-lead { margin: 0 0 18px; color: var(--muted); max-width: 42ch; }
+  .newsletter-fallback { margin: 0; font-size: 0.85rem; color: var(--muted); }
+  .newsletter-embed { max-width: 100%; container-type: inline-size; }
+  .newsletter-frame { max-width: 100%; }
+  .newsletter-embed iframe { display: block; width: 100% !important; max-width: 100%; border: 0; background: #fff; }
+  /* Beehiiv keeps a wide side inset, which clips the email placeholder under ~460px.
+     Paint the wide form and scale it down so the field stays readable. */
+  @container (max-width: 460px) {
+    .newsletter-frame { height: calc(351px * 100cqi / 480px); overflow: hidden; }
+    .newsletter-embed iframe {
+      width: 480px !important;
+      max-width: none !important;
+      height: 351px !important;
+      transform: scale(calc(100cqi / 480px));
+      transform-origin: top left;
+    }
+  }
+  @media (max-width: 760px) { .newsletter-grid { grid-template-columns: 1fr; gap: 28px; } }
 
   /* contact */
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
   .contact-big { font-size: clamp(1.4rem, 3.4vw, 2.1rem); font-weight: 700; text-transform: uppercase; line-height: 1.15; margin: 0 0 22px; text-wrap: balance; }
   .contact-list { display: grid; gap: 12px; font-size: 0.98rem; }
-  .contact-list .lbl { display: inline-block; width: 74px; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .contact-list > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+  .contact-list .lbl { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .contact-list a { overflow-wrap: anywhere; }
   .note { font-size: 0.9rem; color: var(--muted); border: 1px dashed var(--line); padding: 16px 18px; }
   .note strong { color: var(--accent-ink); }
   @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
@@ -222,6 +256,7 @@
       <a href="#capabilities">Capabilities</a>
       <a href="#work">Work</a>
       <a href="#about">About</a>
+      <a href="#newsletter">Newsletter</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -366,7 +401,8 @@
     <p class="ethos display reveal">Hard problems, cool people. <span class="quiet">That&rsquo;s the filter every project passes through.</span></p>
     <div class="about-grid">
       <div class="reveal">
-        <p>Angold Engineering is led by Russ Angold, a licensed Professional Mechanical Engineer building at the intersection of agriculture, AI, and hardware. His AI defect-detection system has run in commercial production at a California food processor since 2020, with parallel R&amp;D in specialty-crop harvesting automation and a universal AI-trainable sorting platform.</p>
+        <p>Angold Engineering is led by Russ Angold, a licensed Professional Mechanical Engineer in California, building at the intersection of agriculture, AI, and hardware. His AI defect-detection system has run in commercial production at a California food processor since 2020, with parallel R&amp;D in specialty-crop harvesting automation and a universal AI-trainable sorting platform.</p>
+        <p>Russ co-founded Ekso Bionics in 2005. The company began as Berkeley ExoWorks, then became Berkeley Bionics. He served as VP of Engineering and CTO, then as President of EksoWorks, Ekso&rsquo;s industrial division, until January 2018. At Ekso, he worked with the major aerial lift manufacturers, including JLG and Skyjack. Those manufacturers approved the EksoZeroG tool arm for mounting on their lifts.</p>
         <p>The firm is deliberately small: the engineer who scopes your project is the one who designs it, commissions it, and answers the phone when it breaks. The through-line in the work is production reality &mdash; plenty of engineering looks finished in CAD and falls apart on the plant floor or in the field. Angold Engineering's projects are judged where yours are: on uptime, throughput, and whether the crew actually uses the thing.</p>
       </div>
       <div class="principles reveal">
@@ -383,6 +419,40 @@
           <p>Production doesn't keep office hours, and neither does support for it. Commissioning isn't the end of the relationship.</p>
         </div>
       </div>
+      <div class="case about-record reveal">
+        <div class="case-head">
+          <h3>Russ Angold</h3>
+        </div>
+        <dl>
+          <dt class="mono">Education</dt>
+          <dd>BS in BioResource and Agricultural Engineering from Cal Poly San Luis Obispo.</dd>
+          <dt class="mono">Patents</dt>
+          <dd>Named inventor on 29 U.S. patents and more than 90 issued patents worldwide. <a href="https://patents.google.com/?inventor=Russdon+Angold" rel="noopener noreferrer">Google Patents</a>.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="newsletter">
+  <div class="frame">
+    <div class="sec-head">
+      <span class="sec-num mono">SEC 05</span>
+      <h2 class="display">Newsletter</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="newsletter-grid">
+      <div class="reveal">
+        <p class="eyebrow mono">The First Pilot: AI Integration</p>
+        <p class="newsletter-title display">Make things that don&rsquo;t suck.</p>
+        <p class="newsletter-lead">Practical AI integration for engineers, machine builders, and technical leaders.</p>
+        <p class="newsletter-fallback">Subscribe at <a href="https://thefirstpilot.beehiiv.com" rel="noopener noreferrer">thefirstpilot.beehiiv.com</a>.</p>
+      </div>
+      <div class="newsletter-embed reveal">
+        <div class="newsletter-frame">
+          <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="e0609780-c833-480c-a72a-c5975d830689"></script>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -391,7 +461,7 @@
   <div class="frame">
     <div class="contact-grid">
       <div class="reveal">
-        <p class="eyebrow mono">SEC 05 &mdash; Contact</p>
+        <p class="eyebrow mono">SEC 06 &mdash; Contact</p>
         <h2 class="contact-big display">Have a machine problem? Bring it here.</h2>
         <p style="color: var(--muted); max-width: 46ch;">A short email with what the machine should do and what it's doing instead is the fastest way to start.</p>
       </div>
@@ -399,6 +469,7 @@
         <div class="contact-list">
           <div><span class="lbl mono">Email</span> <a id="c-em" href="#contact" rel="nofollow">&hellip;</a></div>
           <div><span class="lbl mono">Phone</span> <a id="c-ph" href="#contact" rel="nofollow">&hellip;</a></div>
+          <div><span class="lbl mono">LinkedIn</span> <a href="https://www.linkedin.com/in/russangold/" rel="noopener noreferrer">linkedin.com/in/russangold</a></div>
           <div><span class="lbl mono">Based</span> California &mdash; on-site where the work is</div>
           <noscript><div>Email: russ &mdash; at this site&rsquo;s domain. Phone: four one five, four six five, seven eight seven seven.</div></noscript>
         </div>
@@ -439,6 +510,7 @@
     els.forEach(el => el.classList.add('in'));
   }
 </script>
+<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 
 </body>
 </html>
